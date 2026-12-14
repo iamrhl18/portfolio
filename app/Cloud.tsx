@@ -12,8 +12,8 @@ attribute float seed;
 attribute float intensity;
 varying vec3 tone;
 void main(){
-  float lum=intensity;
-  float side=min(viewportSize.y*(viewportSize.x<768.?.62:.91),viewportSize.x*(viewportSize.x<768.?1.32:1.05));
+  float lum=max(intensity,0.);
+  float side=min(viewportSize.y*(viewportSize.x<768.?.60:.91),viewportSize.x*(viewportSize.x<768.?1.32:1.05));
   float base=viewportSize.x<768.? -viewportSize.y*.5+side*.5 : -viewportSize.y*.045;
   vec3 p=position*side;
   p.y+=base;
@@ -22,19 +22,33 @@ void main(){
   p.xy+=d*proximity*.48;
   p.z+=proximity*side*.05;
   float a=seed*628.3;
-  float t=clamp(scatter*(.8+seed*.8),0.,1.);
-  vec3 cloud=vec3(sin(a+time*.09)*viewportSize.x*.64,cos(a*11.2+time*.07)*viewportSize.y*.66,side*(seed-.5));
+  float t=smoothstep(.23+seed*.48,1.,scatter);
+  // Break up the grid locally before the particles leave the silhouette.
+  vec2 grain=vec2(sin(a),cos(a*13.));
+  p.xy+=grain*side*(.00055+scatter*scatter*.104);
+  p.z+=scatter*side*(seed-.5)*.3;
+  vec3 cloud=vec3((fract(seed*243.17)-.5)*viewportSize.x*1.48+sin(a+time*.22)*18.,(fract(seed*171.91)-.5)*viewportSize.y*1.44+cos(a+time*.18)*26.,side*(seed-.5));
   p=mix(p,cloud,t);
   p.xy+=clamp(hover,-600.,600.)*.002*p.z/side*60.;
   float depth=1./(1.-p.z/side*(.05+.55*t));
   gl_Position=vec4(p.xy*depth*2./viewportSize,-p.z/side,1.);
   float pixel=side/200.;
-  gl_PointSize=density*max(.65,mix(pixel*clamp(.26+lum*1.1,.22,.84),1.35,t)*depth);
-  vec3 silver=mix(vec3(.44,.61,.96),vec3(1.,.98,.94),fract(seed*417.));
-  tone=silver*mix(clamp(lum*1.69+.035,0.,1.18),.32+seed*.52,t);
+  float sparkle=fract(seed*417.);
+  float light=pow(lum,1.32)*(.6+sparkle*.94);
+  gl_PointSize=density*max(.62,mix(pixel*clamp(.18+light*1.76,.18,1.14),.6+seed*1.1,t)*depth);
+  vec3 silver=mix(vec3(.41,.56,.96),vec3(1.,.98,.91),fract(seed*141.));
+  tone=silver*mix(clamp(light*1.62+.018,0.,1.15),.18+seed*.6,t);
+  if(intensity<0.){
+    gl_Position=vec4(cloud.xy*2./viewportSize,.8,1.);
+    gl_PointSize=density*(.6+seed);
+    tone=silver*(.06+.14*seed);
+  }
 }`
 const fragment=`varying vec3 tone;
-void main(){gl_FragColor=vec4(tone,1.);}`
+void main(){
+  vec2 uv=gl_PointCoord-.5;
+  gl_FragColor=vec4(tone*(1.15-dot(uv,uv)*1.3),1.);
+}`
 function Face({levels,ready,fail}:Props){
  const {gl,size}=useThree()
  const material=useRef<ShaderMaterial>(null!)
@@ -44,11 +58,11 @@ function Face({levels,ready,fail}:Props){
   const points=[],lights=[],seeds=[]
   for(let i=0;i<40000;i++){
    const l=parseInt(levels[i],16)/15
-   if(l<.023)continue
+   if(l<.023 && i%9!==0)continue
    const x=(i%200-99.5)/200,y=(99.5-Math.floor(i/200))/200
    const surface=Math.max(0,1-x*x*16-(y-.21)**2*11)
    points.push(x,y,.09*surface+l*.024)
-   lights.push(l)
+   lights.push(l||-1)
    seeds.push((Math.sin(i*18.82)*41111%1+1)%1)
   }
   return [points,lights,seeds].map(a=>new Float32Array(a))
@@ -72,8 +86,8 @@ function Face({levels,ready,fail}:Props){
    h.x=MathUtils.damp(h.x,pointer.x*size.width/2,9,dt)
    h.y=MathUtils.damp(h.y,pointer.y*size.height/2,9,dt)
   }
-  const scroll=MathUtils.smoothstep(scrollY/size.height,.03,.8)
-  uniforms.scatter.value=Math.max(1-MathUtils.smootherstep(t-start.current,0,1.45),scroll)
+  const scroll=MathUtils.clamp(scrollY/size.height/.55,0,1)
+  uniforms.scatter.value=Math.max(1-MathUtils.smootherstep(t-start.current,0,1.45),MathUtils.damp(uniforms.scatter.value,scroll,18,dt))
  })
  return <points frustumCulled={false}><bufferGeometry>
  {['position','intensity','seed'].map((name,i)=><bufferAttribute key={name} attach={'attributes-'+name} args={[data[i],i===0?3:1]}/>)}

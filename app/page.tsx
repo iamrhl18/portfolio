@@ -22,13 +22,15 @@ export default function Home(){
  <p>{person.about}</p>
  <div className="actions"><a className="primary" href="#work">View my work <ArrowDown/></a><a className="secondary" href={person.github}><GitHub/>GitHub</a></div></div>
  </section>
- <section id="skills" data-reveal><div className="wrap"><small>The stack</small>
- <div className="tags">{Object.values(person.skills).flat().map(s=><div key={s}>{s}</div>)}</div>
+ <section id="skills" data-reveal><div className="wrap"><div className="flex items-center justify-between mb-5"><small className="mb-0!">The stack</small><label className="motionToggle"><input type="checkbox"/> Pause motion</label></div>
+ <div className="tags">{Object.values(person.skills).map(row=><div className="lane" key={row[0]}>{[0,1,2,3].map(n=><div key={n} aria-hidden={n!==0}>{row.map(s=><span key={s}>{s}</span>)}</div>)}</div>)}</div>
  <h2 className="chrome">WHAT I<br/>CAN DO</h2>
  {Object.entries(person.skills).map(([group,items],i)=><details key={group}><summary>0{i+1}<strong>{group}</strong><ArrowDownRight/></summary><p>{items.join('  ·  ')}</p></details>)}
  </div></section>
  <section id="work" className="wrap">
- <h2 className="chrome" data-reveal>PROJECTS</h2>
+ <div className="workIntro" data-reveal><h2><span className="chrome">SELECTED</span> <i>work</i></h2>
+ <p>I build software from the API up. Here’s how I’ve put that into practice, from filtering job listings to delivering messages in real time.</p>
+ <a className="primary" href="#projects">View projects <ArrowDown/></a></div><div id="projects"/>
  {[career,...others].map((p,i)=><article key={p.title} data-reveal>
  <div className="stage">{!p.screenshot?<Scene/>:<div className="device"><img width="1100" height="730" src={p.screenshot} alt={p.title+' application preview'}/></div>}</div>
  <div className="details"><small>0{i+1}</small><h3>{p.title}</h3><p>{p.summary}</p>
@@ -37,11 +39,11 @@ export default function Home(){
  {p.live&&<a className="primary" href={p.live}>Live Demo <ArrowUpRight/></a>}{p.source&&<a className="secondary" href={p.source}>Source <GitHub/></a>}</div>
  {i===2&&<p className="note">Live messaging depends on the chat server being online.</p>}</div></article>)}
  </section>
- <section id="components" data-reveal><div className="wrap"><small>Interactive component</small><Blocks/></div></section>
+ <section id="components" data-reveal><div className="wrap"><p className="challenge">Break it if you can. It still ships.</p><Blocks/></div></section>
  <section id="contact"><div className="wrap" data-reveal>
- <div><small>Contact</small><h2 className="chrome">Get in touch</h2><p>I’m interested in Java backend and software engineering roles. Let’s talk about your team or a project you’d like to discuss.</p></div>
+ <div><small className="status">Open to work</small><h2 className="chrome">Get in touch</h2><p>I’m interested in Java backend and software engineering roles. Let’s talk about your team or a project you’d like to discuss.</p></div>
  <div className="bio">
- {person.email&&<a href={'mailto:'+person.email}>{person.email}<ArrowUpRight/></a>}
+ <small>Contact</small>{person.email&&<a href={'mailto:'+person.email}>{person.email}<ArrowUpRight/></a>}
  <a href={person.linkedin}>LinkedIn <ArrowUpRight/></a><a href={person.github}>GitHub <ArrowUpRight/></a>{person.resume&&<a href={person.resume}>Résumé <ArrowUpRight/></a>}</div>
  </div></section></main>
 }

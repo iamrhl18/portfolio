@@ -1,12 +1,14 @@
 'use client'
 import {useEffect,useRef,useState} from 'react'
 const alphabet:Record<string,string>={
- H:'101101111101101',E:'111100110100111',L:'100100100100111',O:'111101101101111',
- W:'101101101111101',R:'110101110101101',D:'110101101101110'
+ H:'10001100011000111111100011000110001',E:'11111100001000011110100001000011111',
+ L:'10000100001000010000100001000011111',O:'01110100011000110001100011000101110',
+ W:'10001100011000110101101011010101010',R:'11110100011000111110101001001010001',
+ D:'11110100011000110001100011000111110'
 }
 function bricks(){
  return ['HELLO','WORLD'].flatMap((word,row)=>word.split('').flatMap((ch,col)=>
- [...alphabet[ch]].flatMap((v,j)=>v==='1'?[{x:130+col*72+j%3*18,y:22+row*112+Math.floor(j/3)*18}]:[])))
+ [...alphabet[ch]].flatMap((v,j)=>v==='1'?[{x:40+col*108+j%5*18,y:8+row*154+Math.floor(j/5)*18}]:[])))
 }
 export default function Blocks(){
  const canvas=useRef<HTMLCanvasElement>(null)
