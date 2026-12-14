@@ -3,7 +3,7 @@
 html{scroll-behavior:smooth;scroll-padding-top:78px}
 body{background:var(--bg);color:var(--text);font-family:'Inter Variable',sans-serif}
 .wrap{width:min(86%,1300px);margin:auto}
-header{position:sticky;top:0;background:var(--bg);z-index:10;border-bottom:1px solid var(--line)}
+header{position:sticky;top:0;background:#0d0f12fa;z-index:10;border-bottom:1px solid var(--line)}
 header .wrap{height:78px}
 .brand{font:700 23px var(--display);letter-spacing:-1px}
 a,button,nav,.actions,.eyebrow{display:inline-flex;align-items:center;gap:10px}
