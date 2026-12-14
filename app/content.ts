@@ -3,7 +3,7 @@ export const person = {
   name:'Rahul Kumar',
   github:'https://github.com/iamrhl18',
   linkedin:'https://www.linkedin.com/in/iamrhl18/',
-  email:'', resume:'',
+  email:'iamrhl18@gmail.com', phone:'+91 83828 62747', location:'Lucknow, India', resume:'',
   intro:'I’m a final-year B.Tech Computer Science student focused on Java backend development. I build Spring Boot APIs, PostgreSQL-backed applications, and React interfaces.',
   about:'I like taking a feature from database design through API integration. Building the React views helps me see what the backend needs to return.',
   skills:{

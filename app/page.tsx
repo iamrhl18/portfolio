@@ -1,3 +1,5 @@
+import Silk from './Silk'
+import {Mail,Phone} from 'lucide-react'
 import {particles} from './portrait'
 import {ArrowDown,ArrowUpRight,ArrowRight} from 'lucide-react'
 import {person,career,others} from './content'
@@ -7,6 +9,7 @@ import PortraitScene from './PortraitScene'
 import {ArrowDownLeft,ArrowDownRight} from 'lucide-react'
 import Blocks from './Blocks'
 export default function Home(){
+ const digits=person.phone.replace(/\D/g,'')
  return <main id="main">
  <section id="home">
  <PortraitScene levels={particles()}/>
@@ -40,10 +43,22 @@ export default function Home(){
  {i===2&&<p className="note">Live messaging depends on the chat server being online.</p>}</div></article>)}
  </section>
  <section id="components" data-reveal><div className="wrap"><p className="challenge">Break it if you can. It still ships.</p><Blocks/></div></section>
- <section id="contact"><div className="wrap" data-reveal>
- <div><small className="status">Open to work</small><h2 className="chrome">Get in touch</h2><p>I’m interested in Java backend and software engineering roles. Let’s talk about your team or a project you’d like to discuss.</p></div>
- <div className="bio">
- <small>Contact</small>{person.email&&<a href={'mailto:'+person.email}>{person.email}<ArrowUpRight/></a>}
- <a href={person.linkedin}>LinkedIn <ArrowUpRight/></a><a href={person.github}>GitHub <ArrowUpRight/></a>{person.resume&&<a href={person.resume}>Résumé <ArrowUpRight/></a>}</div>
- </div></section></main>
+ <section id="contact" aria-labelledby="contact-title"><Silk/><div className="wrap" data-reveal>
+ <div><small className="status">Available for work</small>
+ <h2 id="contact-title" className="chrome">Get in touch</h2>
+ <p>I’m open to Java backend and software engineering roles. Tell me about your team and what you’re building.</p>
+ <div className="actions">
+ <a className="primary" href={'https://wa.me/'+digits}><span>Message on WhatsApp</span>
+ <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M4 17a10 10 0 1 1 3.3 3.8L2 22Z"/><Phone x="6.6" y="6.4" width="11" height="11" fill="currentColor"/></svg></a>
+ {person.email&&<a className="secondary" href={'mailto:'+person.email}>Send an email <Mail/></a>}
+ </div></div>
+ <dl className="directory">
+ {person.email&&<div><dt>Email</dt><dd><a href={'mailto:'+person.email}>{person.email}</a></dd></div>}
+ <div><dt>Phone</dt><dd><a href={'tel:+'+digits}>{person.phone}</a></dd></div>
+ <div><dt>Based in</dt><dd>{person.location}</dd></div>
+ <div><dt>Elsewhere</dt><dd className="socials">
+ <a href={person.linkedin} aria-label="LinkedIn" title="LinkedIn"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="4" cy="4" r="2"/><path d="M2 9h4v13H2zM10 22V9h4v2q2-3 5-2 3 1 3 6v7h-4v-7q0-3-2-3t-2 3v7z"/></svg></a>
+ <a href={person.github} aria-label="GitHub" title="GitHub"><GitHub/></a>
+ {person.resume&&<a href={person.resume}>Résumé <ArrowUpRight/></a>}</dd></div>
+ </dl></div></section></main>
 }

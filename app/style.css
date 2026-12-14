@@ -41,7 +41,7 @@ nav a:hover:after,nav a[aria-current]:after{width:100%}
 @keyframes arrive{0%,22%{transform:translateY(-24svh)}100%{transform:none}}
 @keyframes enter{from{opacity:.1;transform:translateY(18px)}to{opacity:1;transform:none}}
 small{display:block;font:12px 'Inter Variable',sans-serif;color:#93a2b9;letter-spacing:.26em;text-transform:uppercase;margin-bottom:22px}
-#about,#contact .wrap{display:grid;grid-template-columns:42% 53%;gap:5%;align-items:center;padding:clamp(72px,10vw,180px) 0}
+#about{display:grid;grid-template-columns:42% 53%;gap:5%;align-items:center;padding:clamp(72px,10vw,180px) 0}
 #about h2{font-size:min(15vw,240px)}
 .bio{border:1px solid #ffffff1c;background:#111e;box-shadow:0 16px 44px #0004;border-radius:24px;padding:clamp(28px,3.8vw,66px)}
 p{font:400 clamp(16px,1.28vw,20px)/1.65 'Inter Variable',sans-serif;color:#aeb5c0}
@@ -97,10 +97,6 @@ h3{font-size:clamp(32px,4.35vw,76px);letter-spacing:-.06em;font-weight:700;line-
 .game canvas{width:min(100%,900px);margin:auto}
 .game button{font:14px var(--mono);border:1px solid #777;padding:10px 22px;text-transform:uppercase;letter-spacing:.15em}
 .game p{font-size:14px}
-#contact{background:radial-gradient(ellipse at 75% 35%,#21232788,transparent 50%),repeating-radial-gradient(ellipse at 15% 120%,#080809,#141417 4%,#070708 12%)}
-#contact h2{font-size:min(5.4vw,88px);padding-bottom:24px}
-#contact .bio a{display:flex;justify-content:space-between;padding:20px 0;font-size:clamp(18px,2vw,30px)}
-#contact .bio a+a{border-top:1px solid #333}
 footer{padding:30px 0;color:#bbb;font-size:14px}
 .study h1{font-weight:700;letter-spacing:-.06em}
 .study h2{font-weight:650;letter-spacing:-.04em}
@@ -123,10 +119,9 @@ header .wrap{width:88%}
 .circle{padding:0;width:34px;height:34px}
 .portrait .staticFace{width:min(132vw,60svh)}
 .wrap{width:88%}
-#about,#contact .wrap,article,article:nth-of-type(even){grid-template-columns:1fr;gap:30px}
+#about,article,article:nth-of-type(even){grid-template-columns:1fr;gap:30px}
 #about h2{font-size:28vw}
 #skills h2,#work h2{font-size:13vw;margin:42px 0}
-#contact h2{font-size:13vw}
 article:nth-of-type(even) .stage{order:0}
 article{padding:34px 0}
 .tags span{padding:7px 12px;font-size:13px}
@@ -187,7 +182,6 @@ summary svg{width:19px}
 #work h2 span{font-size:9vw}
 article{gap:42px;padding:32px 0 65px}
 h3{font-size:8vw}
-#contact h2{font-size:12vw}
 }
 @media(prefers-reduced-motion:reduce){
 .tags{mask-image:none}
@@ -198,3 +192,31 @@ h3{font-size:8vw}
 #skills:has(input:checked) .lane{animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){.motionToggle{display:none}.tags{display:flex}}
 @media(max-width:767px){.game canvas{margin-bottom:28px}.game p{font-size:12px}}
+#contact{position:relative;isolation:isolate;overflow:hidden;background:#080808}
+.silk{position:absolute;inset:0;width:100%;height:100%;z-index:-1;filter:blur(2px);pointer-events:none}
+#contact .wrap{display:grid;grid-template-columns:49% 46%;gap:5%;align-items:start;padding:clamp(72px,8vw,148px) 0;width:min(91%,1696px)}
+#contact .status{display:flex;align-items:center;gap:14px;padding:10px 20px;letter-spacing:.22em;font-size:clamp(10px,.7vw,13px);color:#c2c7cf;margin:4px 0 clamp(30px,2.6vw,50px);background:#1e1e1ec9;border-color:#ffffff21}
+#contact .status:before{content:'';background:#00ce96;width:8px;height:8px;border-radius:50%;margin:0}
+#contact h2{font-size:min(5.9vw,110px);padding-bottom:.1em;letter-spacing:-.072em;font-weight:850}
+#contact p{font-size:clamp(17px,1.45vw,27px);font-weight:330;letter-spacing:-.029em;color:#bec3cb;max-width:26em;margin-top:clamp(22px,2vw,40px)}
+#contact .actions{gap:1vw;margin-top:clamp(32px,3.3vw,62px)}
+#contact .actions a{font-size:clamp(14px,1.1vw,21px);padding:1em 1.72em;gap:.85em;font-weight:540}
+#contact .actions svg{width:1.12em;height:1.12em}
+#contact .secondary{background:#0c0c0c88;border-color:#ffffff40;color:white}
+#contact .secondary:hover{background:#333}
+.directory{border-radius:clamp(24px,2.1vw,40px);background:#171717d9;border:1px solid #ffffff1c;backdrop-filter:blur(12px);color:#dadada}
+.directory>div{padding:clamp(24px,2vw,38px) 6.3%}
+.directory>div+div{border-top:1px solid #ffffff12}
+.directory dt{color:#929baa;letter-spacing:.25em;text-transform:uppercase;font-size:clamp(10px,.66vw,13px);margin-bottom:1.25em}
+.directory dd{font-size:clamp(18px,1.45vw,27px);line-height:1.4;overflow-wrap:anywhere}
+.socials{display:flex;gap:.7em;padding:.25em 0}
+.socials a[aria-label]{width:2.6em;height:2.6em;background:#ffffff0d;border:1px solid #ffffff20;border-radius:50%;justify-content:center;color:white}
+.socials svg{width:.9em;height:.9em}
+.socials a:is(:hover,:focus-visible){background:white;color:black}
+@media(max-width:860px){
+ #contact .wrap{width:88%;grid-template-columns:1fr;gap:48px}
+ #contact h2{font-size:min(12vw,80px)}
+ #contact .actions{gap:14px}
+ #contact p{max-width:35em}
+}
+@media(max-width:540px){#contact .actions{flex-direction:column;align-items:flex-start}}
