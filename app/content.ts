@@ -14,7 +14,7 @@ export const person = {
 }
 export const career = {
   title:'CareerConnect', summary:'A job and internship portal with paginated listings, keyword search, and filters for opportunity type.',
-  stack:['Spring Boot','React','PostgreSQL'], live:'', source:'', screenshot:'',
+  stack:['Spring Boot','React','PostgreSQL'], live:'https://www.careerconnects.cv/', source:'', screenshot:'',
   flow:['React','Spring Boot REST API','PostgreSQL'],
   study:[
     ['The problem','Students looking for internships and graduates looking for jobs need different results from the same collection of listings. A keyword alone can match both.'],
