@@ -25,5 +25,5 @@ export const career = {
 }
 export const others = [
   {title:'SplitMyCab',summary:'A simple way to split a cab fare with fellow riders.',live:'https://splitmyfare.vercel.app',source:'',stack:[],screenshot:'',flow:['Cab fare','Split','Individual shares']},
-  {title:'Realtime Chat',summary:'Socket.IO carries live messages and typing indicators between connected clients. The REST API uses a request and response model for data such as message history.',stack:['Node.js','Express','Socket.IO','MongoDB'],live:'',source:'https://github.com/iamrhl18/Realtime-Chat',screenshot:'',flow:['Client','Socket.IO','Connected clients']}
+  {title:'Realtime Chat',summary:'Socket.IO carries live messages and typing indicators between connected clients. The REST API uses a request and response model for data such as message history.',stack:['Node.js','Express','Socket.IO','MongoDB'],live:'https://realtime-chat-six-gamma.vercel.app',source:'https://github.com/iamrhl18/Realtime-Chat',screenshot:'',flow:['Client','Socket.IO','Connected clients']}
 ]
