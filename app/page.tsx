@@ -14,7 +14,8 @@ export default function Home(){
  <section id="home">
  <PortraitScene levels={particles()}/>
  <div className="landing">
- <h1 className="chrome" aria-label={person.name+' — Portfolio'}>PORTFOLIO</h1>
+ <h1 aria-label={person.name+' — Portfolio'}><span className="chrome">PORTFOLIO</span>
+ <span className="morph chrome" aria-hidden="true" data-name={person.name.split(' ')[0].toUpperCase()}/></h1>
  <div className="role"><p><strong>Java Backend</strong> <i>Developer</i></p>
  <div className="flex items-center gap-4"><a className="circle" href="#about" aria-label="Explore portfolio"><ArrowDownLeft/></a><a className="pill" href="#contact"><i>Contact</i></a></div></div>
  </div>

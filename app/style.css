@@ -28,9 +28,9 @@ nav a:hover:after,nav a[aria-current]:after{width:100%}
 .portrait{mix-blend-mode:screen}
 .portrait .staticFace{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:min(91svh,105vw);max-width:none;height:auto}
 .chrome{color:transparent;background:linear-gradient(#f7f8fa 8%,#d3d8df 48%,#253142 92%);background-clip:text;letter-spacing:-.067em;font-weight:750;line-height:1.04}
-.landing{position:absolute;left:50%;transform:translateX(-50%);bottom:7%;pointer-events:none;width:max-content}
-.landing h1{font-size:min(17.4vw,26.35svh);line-height:1.04;text-align:center;letter-spacing:-.048em;animation:arrive 1.5s cubic-bezier(.76,0,.22,1) both}
-.role{display:flex;justify-content:space-between;align-items:center;padding:0 7% 0 2%;animation:enter 1.2s ease-out both}
+.landing{position:absolute;left:50%;transform:translateX(-50%);bottom:1%;pointer-events:none;width:max-content}
+.landing h1{font-size:min(18vw,36svh);line-height:.94;text-align:center;position:relative}
+.role{display:flex;justify-content:space-between;align-items:center;padding:0 6% 0 2.3%}
 .role p{font:clamp(22px,2.8vw,42px)/1.2 "Inter Variable",sans-serif;color:#d2d5db}
 .role strong{color:white;margin-right:.1em}
 .role a{pointer-events:auto}
@@ -38,8 +38,6 @@ nav a:hover:after,nav a[aria-current]:after{width:100%}
 .circle{width:48px;height:48px;justify-content:center;padding:0}
 .pill{letter-spacing:.04em}
 .circle:hover,.pill:hover,.secondary:hover{border-color:#e7e7e7;background:#222}
-@keyframes arrive{0%,22%{transform:translateY(-24svh)}100%{transform:none}}
-@keyframes enter{from{opacity:.1;transform:translateY(18px)}to{opacity:1;transform:none}}
 small{display:block;font:12px 'Inter Variable',sans-serif;color:#93a2b9;letter-spacing:.26em;text-transform:uppercase;margin-bottom:22px}
 #about{display:grid;grid-template-columns:42% 53%;gap:5%;align-items:center;padding:clamp(72px,10vw,180px) 0}
 #about h2{font-size:min(15vw,240px)}
@@ -111,8 +109,7 @@ nav a{padding:8px}
 #home{min-height:540px}
 header .wrap{width:88%}
 .landing{top:16%;bottom:auto}
-.landing h1{font-size:16.3vw;animation-name:mobile}
-@keyframes mobile{0%,22%{transform:translateY(29svh)}100%{transform:none}}
+.landing h1{font-size:16.3vw;}
 .role{flex-direction:column;gap:22px;padding:14px 0}
 .role p{font-size:clamp(16px,4vw,22px)}
 .circle,.pill{font-size:13px;padding:6px 16px}
@@ -220,3 +217,44 @@ h3{font-size:8vw}
  #contact p{max-width:35em}
 }
 @media(max-width:540px){#contact .actions{flex-direction:column;align-items:flex-start}}
+/* Keep the final headline in the layout throughout the opening sequence. */
+.landing h1 .chrome{display:block;font-weight:950;letter-spacing:-.038em;line-height:inherit;padding-right:.06em}
+.landing h1 .morph{position:absolute;inset:0;opacity:0}
+.role i{font-weight:300}
+@media(min-width:768px){
+ .landing{--start:calc(-49svh + .47em + clamp(48px,3.5vw,62px));font-size:min(18vw,36svh)}
+ .landing h1{font-size:inherit}
+ .role p{font-size:clamp(22px,2.8vw,54px)}
+ .role .pill{font-size:clamp(14px,1.18vw,22px)}
+ .role .circle{width:clamp(46px,3.6vw,68px);height:clamp(46px,3.6vw,68px)}
+ .role .pill{height:clamp(46px,3.6vw,68px)}
+ header .wrap{width:94%;max-width:none}
+ .brand{font-weight:900;font-size:clamp(22px,2.03vw,42px);letter-spacing:.06em}
+ nav a{font-size:clamp(12px,1.1vw,22px);font-weight:600}
+}
+@media(max-width:767px){.landing{--start:calc(34svh - .47em)}}
+@media(prefers-reduced-motion:no-preference){
+ #home:not(.entered) h1{animation:place-title .78s 2.12s cubic-bezier(.72,0,.22,1) backwards}
+ #home:not(.entered) h1 span:first-child{animation:show-title 1.65s step-end backwards}
+ #home:not(.entered) .morph{animation:hide-name 1.65s step-end backwards}
+ #home:not(.entered) .morph:before{content:attr(data-name);animation:spell 1.65s step-end both}
+ #home:not(.entered) .portrait{animation:appear .56s 2.32s ease-out backwards}
+ #home:not(.entered) .role{animation:appear .5s 2.28s ease-out backwards}
+ body:has(#home:not(.entered)) header:not(:focus-within){animation:appear .52s 3.48s ease-out backwards}
+}
+@keyframes place-title{from{transform:translateY(var(--start))}to{transform:none}}
+@keyframes show-title{from{opacity:0}to{opacity:1}}
+@keyframes hide-name{from{opacity:1}to{opacity:0}}
+@keyframes appear{from{opacity:0}to{opacity:1}}
+@keyframes spell{
+ 0%{content:attr(data-name)}
+ 23%{content:'PAHUL'}
+ 32%{content:'POHUL'}
+ 42%{content:'PORUL'}
+ 52%{content:'PORTL'}
+ 61%{content:'PORTF'}
+ 71%{content:'PORTFO'}
+ 81%{content:'PORTFOL'}
+ 91%{content:'PORTFOLI'}
+ 100%{content:'PORTFOLIO'}
+}
