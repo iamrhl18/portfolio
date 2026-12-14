@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: rahul-kumar-iamrhl18
+    runtime: static
+    buildCommand: npm ci && npm run build
+    staticPublishPath: ./out
+    envVars:
+      - key: NODE_VERSION
+        value: "24.22.3"
