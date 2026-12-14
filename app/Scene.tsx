@@ -18,20 +18,23 @@ function Still(){
  </g>)}</svg>
 }
 export default function Scene(){
+ const [visible,display]=useState(false)
  const [enabled,set]=useState(false),[ready,show]=useState(false)
  useEffect(()=>{
+ const observer=new IntersectionObserver(([entry])=>{display(entry.isIntersecting);if(!entry.isIntersecting)show(false)},{rootMargin:"120px"})
+ observer.observe(document.querySelector(".scene")!)
  const query=matchMedia('(prefers-reduced-motion: reduce)')
  function check(){
  show(false)
  try{set(!query.matches&&!!document.createElement('canvas').getContext('webgl2'))}catch{set(false)}
  }
  check();query.addEventListener('change',check)
- return ()=>query.removeEventListener('change',check)
+ return ()=>{observer.disconnect();query.removeEventListener("change",check)}
  },[])
  function fail(){set(false);show(false)}
  return <figure className="scene" aria-label="Application architecture">
- {!ready&&<Still/>}
- {enabled&&<Boundary fail={fail}><Suspense fallback={null}><World ready={()=>show(true)} fail={fail}/></Suspense></Boundary>}
+ {(!ready||!visible)&&<Still/>}
+ {enabled&&visible&&<Boundary fail={fail}><Suspense fallback={null}><World ready={()=>show(true)} fail={fail}/></Suspense></Boundary>}
  <ol>{['React','Spring Boot','PostgreSQL'].map((t,i)=><li key={t} style={{top:(16+i*24)+'%'}}>{t}</li>)}</ol>
  </figure>
 }

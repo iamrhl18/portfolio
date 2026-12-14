@@ -1,10 +1,11 @@
+import {previews} from "./previews"
 export const person = {
   name:'Rahul Kumar',
   github:'https://github.com/iamrhl18',
   linkedin:'https://www.linkedin.com/in/iamrhl18/',
   email:'', resume:'',
-  intro:'I’m a final-year Computer Science student focused on Java backend development. I build Spring Boot APIs, PostgreSQL-backed applications, and React interfaces.',
-  about:'I’m Rahul, a final-year B.Tech Computer Science student. I like building reliable Java applications and following a feature all the way from database design to API integration. Working on the React side helps me see where a response is missing something the interface needs.',
+  intro:'I’m a final-year B.Tech Computer Science student focused on Java backend development. I build Spring Boot APIs, PostgreSQL-backed applications, and React interfaces.',
+  about:'I like taking a feature from database design through API integration. Building the React views helps me see what the backend needs to return.',
   skills:{
     Backend:['Java','Spring Boot','Spring MVC','Spring Data JPA','Hibernate','REST APIs'],
     Frontend:['React','JavaScript','HTML','CSS'],
@@ -24,6 +25,6 @@ export const career = {
   ]
 }
 export const others = [
-  {title:'SplitMyCab',summary:'A simple way to split a cab fare with fellow riders.',live:'https://splitmyfare.vercel.app',source:'',stack:[],screenshot:'',flow:['Cab fare','Split','Individual shares']},
-  {title:'Realtime Chat',summary:'Socket.IO carries live messages and typing indicators between connected clients. The REST API uses a request and response model for data such as message history.',stack:['Node.js','Express','Socket.IO','MongoDB'],live:'https://realtime-chat-six-gamma.vercel.app',source:'https://github.com/iamrhl18/Realtime-Chat',screenshot:'',flow:['Client','Socket.IO','Connected clients']}
+  {title:'SplitMyCab',summary:'Find someone going your way, share a cab journey, and agree on each rider’s share of the fare.',live:'https://splitmyfare.vercel.app',source:'',stack:[],screenshot:previews[0],flow:['Cab fare','Split','Individual shares']},
+  {title:'Realtime Chat',summary:'Socket.IO carries live messages and typing indicators between connected clients. The REST API uses a request and response model for data such as message history.',stack:['Node.js','Express','Socket.IO','MongoDB'],live:'https://realtime-chat-six-gamma.vercel.app',source:'https://github.com/iamrhl18/Realtime-Chat',screenshot:previews[1],flow:['Client','Socket.IO','Connected clients']}
 ]

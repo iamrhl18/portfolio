@@ -22,8 +22,8 @@ function Stack({ready,fail}:Props){
  useFrame(({pointer},dt)=>{
  const root=plates.current
  const distance=gl.domElement.closest('figure')!.getBoundingClientRect().top
- const range=Math.min(300,size.height*.53)
- const start=Math.max(0,scrollY+distance-innerHeight*.5)
+ const range=Math.min(240,size.height*.43)
+ const start=Math.max(0,scrollY+distance-innerHeight*.42)
  const p=progress.current=MathUtils.damp(progress.current,MathUtils.clamp((scrollY-start)/range,0,1),10,dt)
  root.rotation.y=MathUtils.damp(root.rotation.y,pointer.x*.09,5,dt)
  root.rotation.x=MathUtils.damp(root.rotation.x,-pointer.y*.05,5,dt)

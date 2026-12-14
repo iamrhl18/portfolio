@@ -1,34 +1,47 @@
-import {ArrowDown,ArrowUpRight,ArrowRight,Monitor,Server,Database,Car,Users,MessagesSquare,Split} from 'lucide-react'
+import {particles} from './portrait'
+import {ArrowDown,ArrowUpRight,ArrowRight} from 'lucide-react'
 import {person,career,others} from './content'
 import Scene from './Scene'
 function GitHub(){return <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.39v-1.49c-2.23.49-2.7-.94-2.7-.94-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.34.67.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.96 0-.88.31-1.59.82-2.15-.08-.2-.35-1.02.08-2.12 0 0 .67-.22 2.2.82a7.7 7.7 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.43 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.08-1.88 3.75-3.66 3.95.29.25.54.74.54 1.49v2.18c0 .22.15.46.55.39A8 8 0 0 0 8 0"/></svg>}
+import PortraitScene from './PortraitScene'
+import {ArrowDownLeft,ArrowDownRight} from 'lucide-react'
+import Blocks from './Blocks'
 export default function Home(){
  return <main id="main">
- <div className="hero wrap">
- <div className="copy"><div className="eyebrow">{person.name}</div>
- <h1>I build software<br/>from the <em>API</em> up<span>.</span></h1>
- <p>{person.intro}</p>
- <div className="actions"><a className="primary" href="#work">View my work <ArrowDown/></a><a className="secondary" href={person.github}><GitHub/>GitHub<ArrowUpRight/></a></div></div>
- <Scene/>
- <a className="scroll" href="#work"><ArrowDown/>Scroll to explore</a>
+ <section id="home">
+ <PortraitScene levels={particles()}/>
+ <div className="landing">
+ <h1 className="chrome" aria-label={person.name+' — Portfolio'}>PORTFOLIO</h1>
+ <div className="role"><p><strong>Java Backend</strong> <i>Developer</i></p>
+ <div className="flex items-center gap-4"><a className="circle" href="#about" aria-label="Explore portfolio"><ArrowDownLeft/></a><a className="pill" href="#contact"><i>Contact</i></a></div></div>
  </div>
- <section id="work"><div className="wrap" data-reveal>
- <h2>Selected work<span>.</span></h2>
- {[career,...others].map((p,i)=>{
- const icons=[[Monitor,Server,Database],[Car,Split,Users],[MessagesSquare,Server,Users]][i]
- return <article key={p.title} className={i?'small':'lead'}>
- <div className="preview">{p.screenshot?<img src={p.screenshot} alt={p.title+' application'}/>:p.flow.map((label,j)=>{const Icon=icons[j];return <div key={label}><Icon/>{label}</div>})}</div>
- <div className="details"><h3>{p.title}</h3><p>{p.summary}</p>
- {p.stack.length>0&&<div className="stack">{p.stack.join('  ·  ')}</div>}
- <div className="flex gap-6 flex-wrap">{i===0&&<a href="/work/careerconnect/">Read case study <ArrowRight/></a>}
- {p.live&&<a href={p.live}>Live Demo <ArrowUpRight/></a>}{p.source&&<a href={p.source}>Source <ArrowUpRight/></a>}</div></div></article>
- })}
+ </section>
+ <section id="about" className="wrap" data-reveal>
+ <div><small>About me</small><h2 className="chrome">Intro</h2></div>
+ <div className="bio"><p>Hey, I’m <strong>{person.name.split(" ")[0]}.</strong> {person.intro}</p>
+ <p>{person.about}</p>
+ <div className="actions"><a className="primary" href="#work">View my work <ArrowDown/></a><a className="secondary" href={person.github}><GitHub/>GitHub</a></div></div>
+ </section>
+ <section id="skills" data-reveal><div className="wrap"><small>The stack</small>
+ <div className="tags">{Object.values(person.skills).flat().map(s=><div key={s}>{s}</div>)}</div>
+ <h2 className="chrome">WHAT I<br/>CAN DO</h2>
+ {Object.entries(person.skills).map(([group,items],i)=><details key={group}><summary>0{i+1}<strong>{group}</strong><ArrowDownRight/></summary><p>{items.join('  ·  ')}</p></details>)}
  </div></section>
- <section id="about"><div className="wrap grid md:grid-cols-2 gap-12" data-reveal>
- <div><h2>About me<span>.</span></h2><p>{person.about}</p></div>
- <dl>{Object.entries(person.skills).map(([group,skills])=><div key={group}><dt>{group}</dt><dd>{skills.join('  ·  ')}</dd></div>)}</dl>
- </div></section>
- <section id="contact"><div className="wrap" data-reveal><h2>Let’s talk<span>.</span></h2><p>I’m interested in Java backend and software engineering roles. Get in touch to discuss a position or ask about my projects.</p>
- <div className="actions">{person.email&&<a className="primary" href={'mailto:'+person.email}>Email me <ArrowUpRight/></a>}<a className="primary" href={person.linkedin}>LinkedIn <ArrowUpRight/></a><a className="secondary" href={person.github}><GitHub/>GitHub <ArrowUpRight/></a>{person.resume&&<a href={person.resume}>Résumé <ArrowUpRight/></a>}</div>
+ <section id="work" className="wrap">
+ <h2 className="chrome" data-reveal>PROJECTS</h2>
+ {[career,...others].map((p,i)=><article key={p.title} data-reveal>
+ <div className="stage">{!p.screenshot?<Scene/>:<div className="device"><img width="1100" height="730" src={p.screenshot} alt={p.title+' application preview'}/></div>}</div>
+ <div className="details"><small>0{i+1}</small><h3>{p.title}</h3><p>{p.summary}</p>
+ {!!p.stack.length&&<div className="stack">{p.stack.join(' · ')}</div>}
+ <div className="actions">{i===0&&<a className="primary" href="/work/careerconnect/">Read case study <ArrowRight/></a>}
+ {p.live&&<a className="primary" href={p.live}>Live Demo <ArrowUpRight/></a>}{p.source&&<a className="secondary" href={p.source}>Source <GitHub/></a>}</div>
+ {i===2&&<p className="note">Live messaging depends on the chat server being online.</p>}</div></article>)}
+ </section>
+ <section id="components" data-reveal><div className="wrap"><small>Interactive component</small><Blocks/></div></section>
+ <section id="contact"><div className="wrap" data-reveal>
+ <div><small>Contact</small><h2 className="chrome">Get in touch</h2><p>I’m interested in Java backend and software engineering roles. Let’s talk about your team or a project you’d like to discuss.</p></div>
+ <div className="bio">
+ {person.email&&<a href={'mailto:'+person.email}>{person.email}<ArrowUpRight/></a>}
+ <a href={person.linkedin}>LinkedIn <ArrowUpRight/></a><a href={person.github}>GitHub <ArrowUpRight/></a>{person.resume&&<a href={person.resume}>Résumé <ArrowUpRight/></a>}</div>
  </div></section></main>
 }
